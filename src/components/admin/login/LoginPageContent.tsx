@@ -62,6 +62,11 @@ export default function LoginPageContent() {
     <main className="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6 text-slate-900">
       <div className="w-full max-w-md rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xl my-auto">
         <div className="text-center mb-8">
+          <img
+            src="/logo-fps.png"
+            alt="Logo FPS"
+            className="mx-auto h-14 w-14 object-contain rounded-xl"
+          />
           <h1 className="mt-3 text-2xl font-extrabold text-slate-900">
             Selamat Datang Kembali
           </h1>

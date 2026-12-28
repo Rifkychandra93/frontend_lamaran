@@ -10,7 +10,6 @@ import {
   Calendar,
   LogOut,
   Activity,
-  Layers,
 } from "lucide-react";
 import { clearAuthToken, getAdminUser, getAuthToken, AuthAdminUser } from "@/lib/auth";
 import { API_URL } from "@/lib/api";
@@ -76,9 +75,11 @@ export default function SuperAdminSidebar({ onLogout }: SuperAdminSidebarProps) 
   return (
     <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white h-screen sticky top-0">
       <div className="flex items-center gap-2.5 px-5 py-5 border-b border-slate-100">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold text-sm shadow-sm shrink-0">
-          <Layers className="h-5 w-5" />
-        </div>
+        <img
+          src="/logo-fps.png"
+          alt="Logo FPS"
+          className="h-9 w-9 object-contain rounded-xl bg-white p-0.5 border border-slate-200 shrink-0"
+        />
         <div className="flex flex-col min-w-0">
           <span className="text-sm font-extrabold text-slate-900 leading-tight truncate">
             Web Lamaran Kerja

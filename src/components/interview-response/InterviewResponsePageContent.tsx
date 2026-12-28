@@ -189,9 +189,11 @@ export default function InterviewResponsePageContent({
     <div className="min-h-screen bg-slate-100/70 py-10 px-4 sm:px-6 font-sans">
       <div className="max-w-xl mx-auto space-y-6">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-blue-600 text-white font-extrabold text-xl shadow-md">
-            W
-          </div>
+          <img
+            src="/logo-fps.png"
+            alt="Logo FPS"
+            className="mx-auto h-14 w-14 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-sm"
+          />
           <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
             Web Lamaran Kerja
           </h1>

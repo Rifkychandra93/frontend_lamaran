@@ -8,7 +8,6 @@ import {
   Briefcase,
   Calendar,
   LogOut,
-  Layers,
   Menu,
   X,
 } from "lucide-react";
@@ -105,9 +104,11 @@ export default function AdminSidebar({ onLogout }: AdminSidebarProps) {
     <>
       <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-slate-200 sticky top-0 z-30">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold text-sm shadow-sm shrink-0">
-            <Layers className="h-4 w-4" />
-          </div>
+          <img
+            src="/logo-fps.png"
+            alt="Logo FPS"
+            className="h-8 w-8 object-contain rounded-xl bg-white p-0.5 border border-slate-200 shrink-0"
+          />
           <div>
             <span className="text-sm font-extrabold text-slate-900 leading-tight block">
               Web Lamaran Kerja
@@ -139,9 +140,11 @@ export default function AdminSidebar({ onLogout }: AdminSidebarProps) {
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold text-sm shadow-sm">
-                    <Layers className="h-4 w-4" />
-                  </div>
+                  <img
+                    src="/logo-fps.png"
+                    alt="Logo FPS"
+                    className="h-8 w-8 object-contain rounded-xl bg-white p-0.5 border border-slate-200 shrink-0"
+                  />
                   <div className="flex flex-col">
                     <span className="text-sm font-extrabold text-slate-900 leading-tight">
                       Web Lamaran
@@ -195,9 +198,11 @@ export default function AdminSidebar({ onLogout }: AdminSidebarProps) {
 
       <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white h-screen sticky top-0">
         <div className="flex items-center gap-2.5 px-5 py-5 border-b border-slate-100">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold text-sm shadow-sm shrink-0">
-            <Layers className="h-5 w-5" />
-          </div>
+          <img
+            src="/logo-fps.png"
+            alt="Logo FPS"
+            className="h-9 w-9 object-contain rounded-xl bg-white p-0.5 border border-slate-200 shrink-0"
+          />
           <div className="flex flex-col min-w-0">
             <span className="text-sm font-extrabold text-slate-900 leading-tight truncate">
               Web Lamaran Kerja

@@ -101,9 +101,11 @@ export default function RegisterPageContent() {
           </div>
 
           <div className="relative z-10 pt-8 border-t border-blue-500/30 flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/20">
-              <ShieldCheck className="h-5 w-5 text-white" />
-            </div>
+            <img
+              src="/logo-fps.png"
+              alt="Logo FPS"
+              className="h-10 w-10 object-contain rounded-xl bg-white p-1 shrink-0"
+            />
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-blue-200">
                 Registrasi Admin
