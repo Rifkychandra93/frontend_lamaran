@@ -472,107 +472,140 @@ export default function CandidateDetailPageContent() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 sm:gap-4">
             {(() => {
               const currentRank = getStageRank(application.status);
+              const isWaitingConfirmation =
+                application.status === "WAITING_CONFIRMATION_1" ||
+                application.status === "WAITING_CONFIRMATION_2" ||
+                application.status === "WAITING_CONFIRMATION_3";
               const formConfirmed = isCandidateFormConfirmed();
+              const interview1Disabled =
+                updating ||
+                isWaitingConfirmation ||
+                currentRank > 1 ||
+                application.status === "REJECTED" ||
+                application.status === "ACCEPTED";
               const interview2LockedByForm = currentRank < 2 && !formConfirmed;
               const interview2Disabled =
                 updating ||
+                isWaitingConfirmation ||
                 currentRank < 1 ||
                 currentRank > 2 ||
                 application.status === "REJECTED" ||
                 application.status === "ACCEPTED" ||
                 interview2LockedByForm;
+              const interview3Disabled =
+                updating ||
+                isWaitingConfirmation ||
+                currentRank < 2 ||
+                currentRank > 3 ||
+                application.status === "REJECTED" ||
+                application.status === "ACCEPTED";
+              const waitingTitle = "Menunggu konfirmasi jadwal interview dari pelamar";
               const interview2Title =
                 currentRank < 1
                   ? "Pelamar harus melalui tahap Interview 1 terlebih dahulu"
                   : currentRank > 2
                   ? "Status tidak dapat dikembalikan ke Interview 2"
+                  : isWaitingConfirmation
+                  ? waitingTitle
                   : interview2LockedByForm
                   ? !application.candidateForm
                     ? "Kirim Form Data Pelamar terlebih dahulu sebelum ke Interview 2"
                     : "Menunggu konfirmasi pelamar pada Form Data Pelamar"
                   : "";
+              const interview3Title =
+                currentRank < 2
+                  ? "Pelamar harus melalui tahap Interview 2 terlebih dahulu"
+                  : currentRank > 3
+                  ? "Status tidak dapat dikembalikan ke Interview 3"
+                  : isWaitingConfirmation
+                  ? waitingTitle
+                  : "";
 
               return (
                 <>
                   <button
-                    disabled={updating || currentRank > 0 || application.status === "REJECTED"}
-                    title={currentRank > 0 ? "Status tidak dapat dikembalikan ke tahap Review" : ""}
+                    disabled={updating || isWaitingConfirmation || currentRank > 0 || application.status === "REJECTED"}
+                    title={
+                      currentRank > 0
+                        ? "Status tidak dapat dikembalikan ke tahap Review"
+                        : isWaitingConfirmation
+                        ? waitingTitle
+                        : ""
+                    }
                     onClick={() => handleUpdateStatus("REVIEW")}
-                    className={`group relative flex flex-col justify-between rounded-2xl p-4 text-left transition-all border shadow-2xs ${
+                    className={`group relative flex items-center justify-center rounded-2xl p-4 text-center transition-all border shadow-2xs ${
                       application.status === "REVIEW"
                         ? "bg-blue-600 text-white border-blue-700 shadow-md shadow-blue-500/20 ring-2 ring-blue-300"
-                        : currentRank > 0 || application.status === "REJECTED"
+                        : isWaitingConfirmation || currentRank > 0 || application.status === "REJECTED"
                         ? "bg-slate-50 text-slate-400 border-slate-200 cursor-not-allowed opacity-60"
                         : "bg-white text-slate-800 border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 hover:shadow-xs"
                     }`}
                   >
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-extrabold">Review</h3>
-                    </div>
+                    <span className="text-sm font-extrabold">Review</span>
                   </button>
 
                   <button
-                    disabled={updating || currentRank > 1 || application.status === "REJECTED" || application.status === "ACCEPTED"}
-                    title={currentRank > 1 ? "Status tidak dapat dikembalikan ke Interview 1" : ""}
+                    disabled={interview1Disabled}
+                    title={
+                      currentRank > 1
+                        ? "Status tidak dapat dikembalikan ke Interview 1"
+                        : isWaitingConfirmation
+                        ? waitingTitle
+                        : ""
+                    }
                     onClick={() => handleUpdateStatus("INTERVIEW_1")}
-                    className={`group relative flex flex-col justify-between rounded-2xl p-4 text-left transition-all border shadow-2xs ${
+                    className={`group relative flex items-center justify-center rounded-2xl p-4 text-center transition-all border shadow-2xs ${
                       application.status === "INTERVIEW_1" || application.status === "INTERVIEW"
                         ? "bg-blue-600 text-white border-blue-700 shadow-md shadow-blue-500/20 ring-2 ring-blue-300"
                         : application.status === "WAITING_CONFIRMATION_1"
-                        ? "bg-blue-500 text-white border-blue-600 shadow-md ring-2 ring-blue-300"
-                        : currentRank > 1 || application.status === "REJECTED" || application.status === "ACCEPTED"
+                        ? "bg-blue-500 text-white border-blue-600 shadow-md ring-2 ring-blue-300 cursor-not-allowed"
+                        : interview1Disabled
                         ? "bg-slate-50 text-slate-400 border-slate-200 cursor-not-allowed opacity-60"
                         : "bg-white text-slate-800 border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 hover:shadow-xs"
                     }`}
                   >
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-extrabold">Interview 1</h3>
-                    </div>
+                    <span className="text-sm font-extrabold">Interview 1</span>
                   </button>
 
                   <button
                     disabled={interview2Disabled}
                     title={interview2Title}
                     onClick={() => handleUpdateStatus("INTERVIEW_2")}
-                    className={`group relative flex flex-col justify-between rounded-2xl p-4 text-left transition-all border shadow-2xs ${
+                    className={`group relative flex items-center justify-center rounded-2xl p-4 text-center transition-all border shadow-2xs ${
                       application.status === "INTERVIEW_2"
                         ? "bg-blue-600 text-white border-blue-700 shadow-md shadow-blue-500/20 ring-2 ring-blue-300"
                         : application.status === "WAITING_CONFIRMATION_2"
-                        ? "bg-blue-500 text-white border-blue-600 shadow-md ring-2 ring-blue-300"
+                        ? "bg-blue-500 text-white border-blue-600 shadow-md ring-2 ring-blue-300 cursor-not-allowed"
                         : interview2Disabled
                         ? "bg-slate-50 text-slate-400 border-slate-200 cursor-not-allowed opacity-60"
                         : "bg-white text-slate-800 border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 hover:shadow-xs"
                     }`}
                   >
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-extrabold">Interview 2</h3>
-                    </div>
+                    <span className="text-sm font-extrabold">Interview 2</span>
                   </button>
 
                   <button
-                    disabled={updating || currentRank < 2 || currentRank > 3 || application.status === "REJECTED" || application.status === "ACCEPTED"}
-                    title={currentRank < 2 ? "Pelamar harus melalui tahap Interview 2 terlebih dahulu" : currentRank > 3 ? "Status tidak dapat dikembalikan ke Interview 3" : ""}
+                    disabled={interview3Disabled}
+                    title={interview3Title}
                     onClick={() => handleUpdateStatus("INTERVIEW_3")}
-                    className={`group relative flex flex-col justify-between rounded-2xl p-4 text-left transition-all border shadow-2xs ${
+                    className={`group relative flex items-center justify-center rounded-2xl p-4 text-center transition-all border shadow-2xs ${
                       application.status === "INTERVIEW_3"
                         ? "bg-blue-600 text-white border-blue-700 shadow-md shadow-blue-500/20 ring-2 ring-blue-300"
                         : application.status === "WAITING_CONFIRMATION_3"
-                        ? "bg-blue-500 text-white border-blue-600 shadow-md ring-2 ring-blue-300"
-                        : currentRank < 2 || currentRank > 3 || application.status === "REJECTED" || application.status === "ACCEPTED"
+                        ? "bg-blue-500 text-white border-blue-600 shadow-md ring-2 ring-blue-300 cursor-not-allowed"
+                        : interview3Disabled
                         ? "bg-slate-50 text-slate-400 border-slate-200 cursor-not-allowed opacity-60"
                         : "bg-white text-slate-800 border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 hover:shadow-xs"
                     }`}
                   >
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-extrabold">Interview 3</h3>
-                    </div>
+                    <span className="text-sm font-extrabold">Interview 3</span>
                   </button>
 
                   <button
                     disabled={updating || currentRank < 2 || application.status === "ACCEPTED" || application.status === "REJECTED" || application.status === "NOT_CONTINUING"}
                     title={currentRank < 2 ? "Pelamar harus melalui tahap Interview terlebih dahulu" : application.status === "ACCEPTED" ? "Pelamar sudah Diterima" : ""}
                     onClick={() => handleUpdateStatus("ACCEPTED")}
-                    className={`group relative flex flex-col justify-between rounded-2xl p-4 text-left transition-all border shadow-2xs ${
+                    className={`group relative flex items-center justify-center rounded-2xl p-4 text-center transition-all border shadow-2xs ${
                       application.status === "ACCEPTED"
                         ? "bg-emerald-600 text-white border-emerald-700 shadow-md shadow-emerald-500/20 ring-2 ring-emerald-300"
                         : currentRank < 2 || application.status === "ACCEPTED" || application.status === "REJECTED" || application.status === "NOT_CONTINUING"
@@ -580,24 +613,20 @@ export default function CandidateDetailPageContent() {
                         : "bg-white text-slate-800 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 hover:shadow-xs"
                     }`}
                   >
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-extrabold">Accepted</h3>
-                    </div>
+                    <span className="text-sm font-extrabold">Accepted</span>
                   </button>
 
                   <button
                     disabled={updating || application.status === "REJECTED"}
                     title={application.status === "REJECTED" ? "Pelamar sudah Ditolak" : ""}
                     onClick={() => handleUpdateStatus("REJECTED")}
-                    className={`group relative flex flex-col justify-between rounded-2xl p-4 text-left transition-all border shadow-2xs ${
+                    className={`group relative flex items-center justify-center rounded-2xl p-4 text-center transition-all border shadow-2xs ${
                       application.status === "REJECTED"
                         ? "bg-rose-600 text-white border-rose-700 shadow-md shadow-rose-500/20 ring-2 ring-rose-300"
                         : "bg-white text-slate-800 border-slate-200 hover:border-rose-400 hover:bg-rose-50/40 hover:shadow-xs"
                     }`}
                   >
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-extrabold">Rejected</h3>
-                    </div>
+                    <span className="text-sm font-extrabold">Rejected</span>
                   </button>
                 </>
               );
