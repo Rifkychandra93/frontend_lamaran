@@ -1,8 +1,8 @@
 {
   "name": "Web Lamaran Kerja",
-  "short_name": "LamaranKerja",
+  "short_name": "FPS",
   "description": "Web Lamaran Kerja PT 4net Prima Solusi",
-  "start_url": "/",
+  "start_url": "/mobile",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#2563eb",
