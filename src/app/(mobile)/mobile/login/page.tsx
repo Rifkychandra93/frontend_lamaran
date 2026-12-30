@@ -77,23 +77,23 @@ export default function MobileLoginPage() {
   }
 
   return (
-    <div className="min-h-screen relative flex flex-col justify-center px-5 py-6 bg-[#060D1E] overflow-hidden">
+    <div className="min-h-dvh w-full relative flex flex-col justify-center px-5 py-6 bg-[#060D1E] overflow-hidden">
       <img
         src="/mobile/cyber2-bg.jpg"
         alt="Cyber 2 Tower"
-        className="absolute inset-0 w-full h-full object-cover object-top"
+        className="absolute inset-0 w-full h-full object-cover object-top select-none"
       />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(6,14,34,0.18) 0%, rgba(7,16,38,0.48) 48%, rgba(6,13,30,0.84) 100%)",
+            "linear-gradient(180deg, rgba(6,14,34,0.16) 0%, rgba(7,16,38,0.44) 48%, rgba(6,13,30,0.82) 100%)",
         }}
       />
 
       <div className="relative z-10 flex flex-col">
         <div className="flex justify-center mb-3.5">
-          <div className="inline-flex items-center gap-2 bg-[#0F172A]/60 border border-white/30 px-3.5 py-1.5 rounded-full backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2 bg-[#0F172A]/60 border border-white/25 px-3.5 py-1.5 rounded-full backdrop-blur-sm">
             <span className="w-[7px] h-[7px] rounded-full bg-[#60A5FA]" />
             <span className="text-[10px] font-extrabold text-[#F8FAFC] tracking-[1.2px]">
               PT 4NET PRIMA SOLUSI
@@ -101,7 +101,7 @@ export default function MobileLoginPage() {
           </div>
         </div>
 
-        <div className="rounded-[24px] overflow-hidden border border-white/30 shadow-2xl backdrop-blur-xl bg-[#0A1326]/65 px-5 py-6">
+        <div className="rounded-[24px] overflow-hidden border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl bg-[#0A1326]/65 px-5 py-6">
           <div className="flex flex-col items-center mb-5">
             <div className="w-[74px] h-[74px] rounded-[20px] bg-white p-2 flex items-center justify-center border-2 border-white/75 shadow-lg mb-3.5">
               <img

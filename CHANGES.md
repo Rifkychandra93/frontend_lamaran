@@ -23,7 +23,8 @@
 ### Komponen & Layout Mobile
 - `src/app/(mobile)/layout.tsx`: Layout khusus route group `(mobile)` berpusat (`max-w-[480px]`, latar `#F3F6FB`) tanpa sidebar desktop, membungkus halaman dengan `AuthProvider` dan `MobileBottomNav`.
 - `src/components/mobile/MobileBottomNav.tsx`: Floating glass bottom tab bar (`Dashboard`, `Lowongan`, `Interview`, serta `Pengguna` dan `Audit` khusus `SUPER_ADMIN`) menggunakan ikon `lucide-react`.
-- `src/components/mobile/MobileStatusBadge.tsx`, `MobileSuccessModal.tsx`, `MobileConfirmModal.tsx`, `MobileSkeletons.tsx`, `MobileWeeklyChart.tsx`: Porting komponen UI ATS dari React Native ke Tailwind + SVG interaktif (menggantikan `StyleSheet.create`, `Alert.alert`, dan `@expo/vector-icons`).
+- `src/components/mobile/MobileStatusBadge.tsx`, `MobileSuccessModal.tsx`, `MobileConfirmModal.tsx`, `MobileSkeletons.tsx`, `MobileWeeklyChart.tsx`: Porting komponen UI ATS dari React Native ke Tailwind + SVG interaktif (menggantikan `StyleSheet.create`, `Alert.alert`, dan `@expo/vector-icons`). Pada `MobileWeeklyChart.tsx`, titik dan bar di-render menggunakan elemen HTML terpisah dengan `vectorEffect="non-scaling-stroke"` pada garis SVG agar titik tidak gepeng/oval saat direnggangkan.
+- `src/app/globals.css`: Menambahkan reset `margin: 0; padding: 0; overflow-x: hidden` serta utility `.no-scrollbar` untuk menyembunyikan scrollbar horizontal pada deretan chip filter/shortcut.
 
 ### Halaman Mobile (`src/app/(mobile)/mobile/...`)
 - `src/app/(mobile)/mobile/page.tsx`: Splash screen brand FPS Recruitment (`PT 4net Prima Solusi`) yang otomatis mengarahkan ke `/mobile/dashboard` bila sudah login atau `/mobile/login` bila belum.
