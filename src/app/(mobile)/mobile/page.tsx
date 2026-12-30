@@ -54,7 +54,7 @@ export default function MobileSplashPage() {
         </div>
 
         <h1 className="text-[27px] font-extrabold text-white tracking-tight">
-          FPS Recruitment
+          FPS
         </h1>
         <p className="mt-1.5 text-[13px] font-medium text-[#DBEAFE]/85">
           Portal Admin & Super Admin
